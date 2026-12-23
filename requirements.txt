@@ -1,5 +1,5 @@
-# Temel Arayüz ve Sunucu
-streamlit
+# Temel Arayüz ve Sunucu (SEO launcher'i icin 1.57+ gerekir: st.App / Starlette route destegi)
+streamlit>=1.57.0
 
 # Veri Analizi ve Matematiksel İşlemler
 pandas

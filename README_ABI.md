@@ -13,14 +13,19 @@ requirements_full.txt     ← Tüm bağımlılıklar
 ## Kurulum
 
 ```bash
-pip install -r requirements_full.txt
+pip install -r requirements.txt   # streamlit >= 1.57 (st.App / Starlette route desteği)
 ```
 
 ## Çalıştırma
 
 ```bash
-streamlit run kds_streamlit_full.py
+streamlit run kds_platform_v3.py
 ```
+
+`kds_platform_v3.py` artık SEO başlatıcısıdır: arayüzü `kds_platform_v3_ui.py` içinden çalıştırır ve
+`/robots.txt`, `/sitemap.xml`, HTML `<head>` (title, meta description, canonical, Open Graph, JSON-LD)
+ile `lang="tr"` ve statik ön içeriği sağlar. Streamlit Community Cloud'da **Main file path**
+`kds_platform_v3.py` olmalıdır.
 
 ## Sayfa Haritası
 
