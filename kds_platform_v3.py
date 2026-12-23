@@ -89,10 +89,17 @@ def _statik_html() -> str:
 
 def _kok_adres(request) -> str:
     """İsteğin geldiği kök adres (örn. https://kds-platformu.streamlit.app/).
-    Yerel testte localhost, yayında SITE_URL döner."""
+    Ters vekil arkasında protokol X-Forwarded-Proto'dan alınır; yerel testte
+    localhost, yayında https://kds-platformu.streamlit.app/ döner."""
     try:
         taban = str(request.base_url).rstrip("/")
         if taban.startswith(("http://", "https://")):
+            host = (request.headers.get("x-forwarded-host") or request.url.hostname or "").lower()
+            proto = (request.headers.get("x-forwarded-proto") or "").split(",")[0].strip().lower()
+            if host and host not in ("localhost", "127.0.0.1") and proto in ("http", "https"):
+                return f"{proto}://{host}/"
+            if taban.startswith("http://") and not taban.startswith(("http://localhost", "http://127.0.0.1")):
+                return "https://" + taban[len("http://"):] + "/"
             return taban + "/"
     except Exception:
         pass
