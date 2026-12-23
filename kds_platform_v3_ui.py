@@ -69,6 +69,10 @@ _SEO_KOPRU_HTML = """
     meta('meta[property="og:description"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:description'); m.content = aciklama; return m; });
     meta('meta[property="og:url"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:url'); m.content = kanonik; return m; });
     meta('meta[name="twitter:card"]', function () { var m = d.createElement('meta'); m.name = 'twitter:card'; m.content = 'summary'; return m; });
+    var gsc = __GSC_ICERIK__;
+    if (gsc) {
+      meta('meta[name="google-site-verification"]', function () { var m = d.createElement('meta'); m.name = 'google-site-verification'; m.content = gsc; return m; });
+    }
     if (!d.querySelector('script[type="application/ld+json"]')) {
       var s = d.createElement('script');
       s.type = 'application/ld+json';
@@ -89,7 +93,10 @@ _SEO_KOPRU_HTML = """
 
 def _seo_kopru_calistir():
     # 0x0 boyutlu iframe: sayfa yerlesiminde yer kaplamaz, yalniz <head>'i zenginlestirir.
-    kod = _SEO_KOPRU_HTML.strip()
+    import json as _json
+    import os as _os
+    gsc = _os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+    kod = _SEO_KOPRU_HTML.replace("__GSC_ICERIK__", _json.dumps(gsc)).strip()
     try:
         import streamlit.components.v1 as components
         components.html(kod, height=0, width=0)

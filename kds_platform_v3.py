@@ -26,6 +26,7 @@ Streamlit Community Cloud'da "Main file path" olarak bu dosya kullanılmalıdır
 """
 import html as html_mod
 import json
+import os
 import re
 from pathlib import Path
 
@@ -146,9 +147,17 @@ JSONLD = json.dumps({
     },
 }, ensure_ascii=False)
 
+# Google Search Console "HTML etiketi" doğrulaması: Streamlit Cloud gizli
+# değişkenlerine (Secrets) GOOGLE_SITE_VERIFICATION = "<meta içeriği>" eklenirse
+# sunucu tarafı <head>'e otomatik yazılır.
+GSC_DOGRULAMA = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+GSC_META = (f'<meta name="google-site-verification" content="{html_mod.escape(GSC_DOGRULAMA)}" data-seo-kds="1">\n'
+            if GSC_DOGRULAMA else "")
+
 HEAD_ETIKETLERI = (
     f"<title>{BASLIK}</title>\n"
     f'<meta name="description" content="{ACIKLAMA}" data-seo-kds="1">\n'
+    + GSC_META +
     f'<link rel="canonical" href="{SITE_URL}" data-seo-kds="1">\n'
     '<meta name="robots" content="index, follow" data-seo-kds="1">\n'
     f'<meta property="og:type" content="website" data-seo-kds="1">\n'
