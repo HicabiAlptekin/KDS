@@ -8,6 +8,10 @@ sinyallerini ekler; arayüzü (kds_platform_v3_ui.py) hiç değiştirmeden çal�
 
   - /robots.txt    : geçerli robots.txt (Sitemap satırıyla)
   - /sitemap.xml   : geçerli XML site haritası
+  - /google<TOKEN>.html : Google Search Console HTML dosyası doğrulaması
+                     (içerik: "google-site-verification: google<TOKEN>.html");
+                     TOKEN önceden bilinmeden çalışır, Search Console'un verdiği
+                     dosya adı ne olursa olsun doğru gövdeyi döndürür
   - /              : HTML <head> içine title, meta description, canonical,
                      Open Graph / Twitter Card ve JSON-LD (WebApplication) ekler;
                      <html lang="tr"> yapar; viewport'taki user-scalable=no ve
@@ -223,11 +227,32 @@ async def sitemap_xml(request):
     return Response(sitemap_metni(_kok_adres(request)), media_type="application/xml; charset=utf-8")
 
 
+async def google_dogrulama(request):
+    """Google Search Console HTML dosyası doğrulaması.
+
+    Search Console 'HTML dosyası' yönteminde google<TOKEN>.html adlı bir dosya
+    ister; bu dosyanın gövdesi tam olarak 'google-site-verification: google<TOKEN>.html'
+    olmalıdır. Gövde yalnızca istek yolundaki dosya adından türetildiği için
+    TOKEN önceden bilinmeye gerek yoktur."""
+    token = request.path_params.get("token", "")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{6,64}", token):
+        return Response("Not Found", status_code=404, media_type="text/plain; charset=utf-8")
+    return Response(
+        f"google-site-verification: google{token}.html",
+        media_type="text/html; charset=utf-8",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
 UI_DOSYASI = Path(__file__).resolve().with_name("kds_platform_v3_ui.py")
 
 app = st.App(
     str(UI_DOSYASI),
-    routes=[Route("/robots.txt", robots_txt), Route("/sitemap.xml", sitemap_xml)],
+    routes=[
+        Route("/robots.txt", robots_txt),
+        Route("/sitemap.xml", sitemap_xml),
+        Route("/google{token}.html", google_dogrulama),
+    ],
     middleware=[Middleware(SeoHtmlMiddleware)],
 )
 
