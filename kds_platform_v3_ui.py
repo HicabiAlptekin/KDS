@@ -42,6 +42,62 @@ st.set_page_config(
     page_icon="❤️",
     layout="wide", initial_sidebar_state="expanded")
 
+# ── SEO: Streamlit Cloud kök adresinin <head>'ine meta etiketleri ekleme ──────
+# Streamlit Community Cloud kök "/" adresini kendi genel kabuğu (nginx) ile
+# sunduğu için sunucu tarafında <head>'e meta description/canonical/JSON-LD
+# yazılamaz. Bu küçük aynı-köken iframe, tarayıcıda <head>'i zenginleştirir
+# (Google JS çalıştırabildiği için sayfa açıldığında bu etiketleri görür).
+# Etiketler id="kds-seo-..." ile işaretlidir; tekrar çalıştırmada çoğaltılmaz.
+_SEO_KOPRU_HTML = """
+<script>
+(function () {
+  try {
+    var d = window.parent.document;
+    if (!d) return;
+    d.documentElement.setAttribute('lang', 'tr');
+    var baslik = "KDS Platformu | Kalp Damar Risk, ABI/IAD ve Erken Teşhis Analizi";
+    var aciklama = "KDS Platformu; VKİ, Life's Essential 8, SCORE2, ABI/IAD ve genetik risk ile kalp-damar riskini değerlendiren ücretsiz analiz aracıdır.";
+    var kanonik = "https://kds-platformu.streamlit.app/";
+    function meta(secici, kurucu) {
+      if (d.head.querySelector(secici)) return;
+      var e = kurucu(); e.setAttribute('data-kds-seo', '1'); d.head.appendChild(e);
+    }
+    meta('meta[name="description"]', function () { var m = d.createElement('meta'); m.name = 'description'; m.content = aciklama; return m; });
+    meta('link[rel="canonical"]', function () { var l = d.createElement('link'); l.rel = 'canonical'; l.href = kanonik; return l; });
+    meta('meta[name="robots"]', function () { var m = d.createElement('meta'); m.name = 'robots'; m.content = 'index, follow'; return m; });
+    meta('meta[property="og:title"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:title'); m.content = baslik; return m; });
+    meta('meta[property="og:description"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:description'); m.content = aciklama; return m; });
+    meta('meta[property="og:url"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:url'); m.content = kanonik; return m; });
+    meta('meta[name="twitter:card"]', function () { var m = d.createElement('meta'); m.name = 'twitter:card'; m.content = 'summary'; return m; });
+    if (!d.querySelector('script[type="application/ld+json"]')) {
+      var s = d.createElement('script');
+      s.type = 'application/ld+json';
+      s.setAttribute('data-kds-seo', 'ld');
+      s.textContent = JSON.stringify({
+        "@context": "https://schema.org", "@type": "WebApplication",
+        "name": "KDS Platformu", "url": kanonik, "description": aciklama,
+        "inLanguage": "tr", "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web", "isAccessibleForFree": true
+      });
+      d.head.appendChild(s);
+    }
+    if (d.title && d.title.indexOf('KDS Platformu') === -1) { d.title = baslik; }
+  } catch (e) { /* iframe farklı kökende olsa bile ana sayfa çalışmaya devam eder */ }
+})();
+</script>
+"""
+
+def _seo_kopru_calistir():
+    # 0x0 boyutlu iframe: sayfa yerlesiminde yer kaplamaz, yalniz <head>'i zenginlestirir.
+    kod = _SEO_KOPRU_HTML.strip()
+    try:
+        import streamlit.components.v1 as components
+        components.html(kod, height=0, width=0)
+    except Exception:
+        pass
+
+_seo_kopru_calistir()
+
 # ══════════════════════════════════════════════════════════════════════════════
 # FIREBASE BAĞLANTISI VE KOTA YÖNETİMİ
 # ══════════════════════════════════════════════════════════════════════════════
