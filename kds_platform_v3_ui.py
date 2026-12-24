@@ -89,6 +89,13 @@ _SEO_KOPRU_HTML = """
       });
       d.head.appendChild(s);
     }
+    // Mobil yakinlastirma kisitini kaldir (platform kabugu user-scalable=no ekliyor)
+    var vp = d.head.querySelector('meta[name="viewport"]');
+    if (vp) {
+      var icerik = (vp.getAttribute('content') || '')
+        .replace(/,\s*user-scalable=no/g, '').replace(/,\s*maximum-scale=1(\.0)?/g, '');
+      if (icerik !== vp.getAttribute('content')) vp.setAttribute('content', icerik);
+    }
     if (d.title && d.title.indexOf('KDS Platformu') === -1) { d.title = baslik; }
   } catch (e) { /* iframe farklı kökende olsa bile ana sayfa çalışmaya devam eder */ }
 })();
