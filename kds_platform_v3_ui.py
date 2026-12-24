@@ -52,8 +52,12 @@ _SEO_KOPRU_HTML = """
 <script>
 (function () {
   try {
-    var d = window.parent.document;
-    if (!d) return;
+    // Kök adreste uygulama aynı kökenli bir iframe içinde açılır; bu yüzden
+    // mümkünse en üst pencere (window.top), değilse üst pencere belgesi kullanılır.
+    var d = null;
+    try { if (window.top && window.top.document && window.top.document.head) d = window.top.document; } catch (e1) {}
+    if (!d) d = window.parent.document;
+    if (!d || !d.head) return;
     d.documentElement.setAttribute('lang', 'tr');
     var baslik = "KDS Platformu | Kalp Damar Risk, ABI/IAD ve Erken Teşhis Analizi";
     var aciklama = "KDS Platformu; VKİ, Life's Essential 8, SCORE2, ABI/IAD ve genetik risk ile kalp-damar riskini değerlendiren ücretsiz analiz aracıdır.";
