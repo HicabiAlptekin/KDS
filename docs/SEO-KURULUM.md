@@ -16,6 +16,12 @@ ve canlıya almak için gereken **manuel** adımları anlatır. Tüm çözümler
   `tests/test_seo_sunum.py` bunu denetler.
 - `robots.txt` → `Sitemap: https://hicabialptekin.github.io/KDS/sitemap.xml`
 - `sitemap.xml` → asıl adres (öncelik 1.0) + uygulama adresi `/~/+/` (öncelik 0.8)
+- **Host kökü (kullanıcı sitesi):** GitHub Pages proje siteleri `/KDS/` altından yayımlanır; arama motorları
+  `robots.txt`/`sitemap.xml` dosyalarını yalnızca alan adının **kökünde** arar. Bu yüzden `main` dalındaki
+  `docs/` ile birlikte ayrı ve ücretsiz **`HicabiAlptekin/hicabialptekin.github.io`** deposu (GitHub Pages
+  kullanıcı sitesi, kök `/`) oluşturuldu: `robots.txt` (→ `/KDS/sitemap.xml`), `sitemap.xml` (aynı 2 URL),
+  kökü `/KDS/` adresine yönlendiren `noindex` `index.html`. Kök alan adında bu dosyalar olmadan `/KDS/`
+  ön sayfası denetimde `robots.txt`/`sitemap.xml` kritiklerinden kurtulamaz (92.4 → kökle birlikte 100.0).
 
 > Not: Ön sayfa ile uygulama sayfası aynı anahtar kelimeleri hedeflediği için uygulama sayfası canonical ile
 > asıl adrese konsolide edilir; böylece anahtar kelime yamyamlığı önlenir. İleride özel alan adı alınırsa
@@ -34,22 +40,22 @@ ve canlıya almak için gereken **manuel** adımları anlatır. Tüm çözümler
 | P1 | Ücretsiz otorite/backlink | Depo içi: GitHub README'de ön sayfa bağlantısı; **dış paylaşımlar manuel** |
 | P1 | Platformun ölçümünü düzelt | Kapsam dışı: `D:\SEO` klasöründeki ölçüm aracına aittir; bu depoda değişiklik yapılmadı |
 
-## 3. Canlıya alma — manuel adımlar (sırayla)
+## 3. Canlıya alma — durum ve manuel adımlar
 
-1. **Commit + push** (onay sonrası):
-   ```powershell
-   cd D:\kdsabııad
-   git add docs kds_platform_v3.py kds_platform_v3_ui.py .github tests .gitignore README_ABI.md
-   git commit -m "SEO: statik on sayfa, derin icerik, canonical tutarliligi, uyku kontrolu"
-   git push origin main
-   ```
-2. **GitHub Pages'i aç:** Depo → Settings → Pages → Build and deployment → Source: *Deploy from a branch*,
-   Branch: `main`, klasör: `/docs` → Save. Birkaç dakika sonra `https://hicabialptekin.github.io/KDS/` yayında olur.
-3. **Actions'i kontrol et:** Depo → Actions → "KDS uyandir ve saglik kontrolu" → *Enable workflow* (gerekirse)
-   → *Run workflow* ile bir kez elle çalıştır. Herkese açık depolarda ücretsizdir.
-4. **Streamlit Cloud'u yeniden başlat:** push sonrası otomatik yeniden başlamaz; share.streamlit.io →
-   uygulama → ⋮ → **Reboot**. Uygulama yeni `kds_platform_v3.py` ile açılır.
-5. **Google Search Console (ücretsiz, Google hesabı gerekir):**
+**25 Aralık 2026 akşamı yapılanlar (otomatik/oturum içinde):**
+
+1. ✅ **Commit + push:** `360b489 SEO: statik on sayfa, derin icerik, canonical tutarliligi, uyku kontrolu`
+   (12 dosya, +1059/−43) → `origin/main`.
+2. ✅ **GitHub Pages açıldı:** `main` / `/docs` → `https://hicabialptekin.github.io/KDS/` yayında (build: built).
+3. ✅ **Kullanıcı sitesi deposu:** `HicabiAlptekin/hicabialptekin.github.io` (public, kök `/`, Pages açık):
+   `robots.txt`, `sitemap.xml`, `index.html` (→ `/KDS/`, noindex), `.nojekyll` → host kökü doğrulandı.
+4. ✅ **Actions:** "KDS uyandir ve saglik kontrolu" etkin; elle tetiklendi, #1 çalışması **completed / success**.
+5. ✅ **Streamlit Cloud yeniden başlatıldı** (share.streamlit.io → ⋮ → Yeniden Başlat → onay): `/~/+/` yeni içerikle
+   yayında (971 kelime, 9 SSS, kaynaklar, canonical → Pages).
+6. ⏳ **Google Search Console** — aşağıdaki manuel adımlar (Google hesabı gerekir).
+7. ⏳ Dış paylaşım/backlink ve tıbbi danışman incelemesi — manuel.
+
+**Google Search Console (ücretsiz, Google hesabı gerekir):**
    - `https://hicabialptekin.github.io/KDS/` adresini *URL öneki* olarak ekle.
    - Doğrulama: GitHub Pages için *HTML dosyası* yöntemini seç → verilen `google<TOKEN>.html` dosyasını
      `docs/` klasörüne koy → commit/push. (Streamlit adresi için `GOOGLE_SITE_VERIFICATION` gizli değişkeni
