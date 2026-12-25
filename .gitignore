@@ -6,6 +6,9 @@ key.json
 *.md
 !README.md
 !requirements.txt
+!docs/*.md
+!docs/*.txt
+__pycache__/
 
 # Eski veya yedek kod dosyaları
 kds_platform_v4.py

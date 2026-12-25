@@ -1,0 +1,38 @@
+# KDS Streamlit uygulamasini uyanik tutar ve uyanik oldugunu dogrular (ucretsiz GitHub Actions).
+# Streamlit Community Cloud uygulamalari hareketsizlikte uykuya gecer; uyurken /~/+/ alt adresleri 400 doner.
+# Bu is akisi 6 saatte bir gercek tarayici ile sayfayi acar, gerekirse uyandirir ve robots/sitemap'i kontrol eder.
+# Not: Herkese acik depolarda zamanlanmis isler ucretsizdir. GitHub, 60 gun depo etkinligi olmazsa zamanlanmis
+# is akisini otomatik devre disi birakabilir; bu durumda Actions sekmesinden "Enable workflow" deyin.
+name: KDS uyandir ve saglik kontrolu
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # her 6 saatte bir (UTC, :17)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kds-uyandir
+  cancel-in-progress: false
+
+jobs:
+  uyandir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Playwright kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Uyandir ve dogrula
+        run: python .github/scripts/kds_uyandir.py

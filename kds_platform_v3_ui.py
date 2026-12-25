@@ -48,7 +48,7 @@ st.set_page_config(
 # yazılamaz. Bu küçük aynı-köken iframe, tarayıcıda <head>'i zenginleştirir
 # (Google JS çalıştırabildiği için sayfa açıldığında bu etiketleri görür).
 # Etiketler id="kds-seo-..." ile işaretlidir; tekrar çalıştırmada çoğaltılmaz.
-_SEO_KOPRU_HTML = """
+_SEO_KOPRU_HTML = r"""
 <script>
 (function () {
   try {
@@ -61,7 +61,9 @@ _SEO_KOPRU_HTML = """
     d.documentElement.setAttribute('lang', 'tr');
     var baslik = "KDS Platformu | Kalp Damar Risk, ABI/IAD ve Erken Teşhis Analizi";
     var aciklama = "KDS Platformu; VKİ, Life's Essential 8, SCORE2, ABI/IAD ve genetik risk ile kalp-damar riskini değerlendiren ücretsiz analiz aracıdır.";
-    var kanonik = "https://kds-platformu.streamlit.app/";
+    // Asıl (canonical) adres: GitHub Pages ön sayfası (kds_platform_v3.py ANA_URL ile aynı olmalı).
+    var kanonik = "https://hicabialptekin.github.io/KDS/";
+    var uygulamaUrl = "https://kds-platformu.streamlit.app/~/+/";
     function meta(secici, kurucu) {
       if (d.head.querySelector(secici)) return;
       var e = kurucu(); e.setAttribute('data-kds-seo', '1'); d.head.appendChild(e);
@@ -69,6 +71,9 @@ _SEO_KOPRU_HTML = """
     meta('meta[name="description"]', function () { var m = d.createElement('meta'); m.name = 'description'; m.content = aciklama; return m; });
     meta('link[rel="canonical"]', function () { var l = d.createElement('link'); l.rel = 'canonical'; l.href = kanonik; return l; });
     meta('meta[name="robots"]', function () { var m = d.createElement('meta'); m.name = 'robots'; m.content = 'index, follow'; return m; });
+    meta('meta[name="author"]', function () { var m = d.createElement('meta'); m.name = 'author'; m.content = 'Hicabi Alptekin'; return m; });
+    meta('meta[property="og:type"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:type'); m.content = 'website'; return m; });
+    meta('meta[property="og:site_name"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:site_name'); m.content = 'KDS Platformu'; return m; });
     meta('meta[property="og:title"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:title'); m.content = baslik; return m; });
     meta('meta[property="og:description"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:description'); m.content = aciklama; return m; });
     meta('meta[property="og:url"]', function () { var m = d.createElement('meta'); m.setAttribute('property', 'og:url'); m.content = kanonik; return m; });
@@ -83,9 +88,12 @@ _SEO_KOPRU_HTML = """
       s.setAttribute('data-kds-seo', 'ld');
       s.textContent = JSON.stringify({
         "@context": "https://schema.org", "@type": "WebApplication",
-        "name": "KDS Platformu", "url": kanonik, "description": aciklama,
+        "name": "KDS Platformu", "url": uygulamaUrl, "mainEntityOfPage": kanonik, "description": aciklama,
         "inLanguage": "tr", "applicationCategory": "HealthApplication",
-        "operatingSystem": "Web", "isAccessibleForFree": true
+        "operatingSystem": "Web", "isAccessibleForFree": true,
+        "dateModified": "2026-12-25",
+        "author": { "@type": "Person", "name": "Hicabi Alptekin", "url": "https://github.com/HicabiAlptekin" },
+        "publisher": { "@type": "Organization", "name": "KDS Platformu", "url": "https://github.com/HicabiAlptekin/KDS" }
       });
       d.head.appendChild(s);
     }
@@ -2758,4 +2766,7 @@ elif sayfa == "➕ Yeni Hasta":
 st.divider()
 st.caption("⚕️ KDS Platformu v3 — bilgi desteği amaçlıdır. "
            "Klinik kararlar için hekim değerlendirmesi zorunludur. "
-           "| LE8 (AHA) · SCORE2 · SELECT RCT (Lincoff 2023) · ABI/IAD")
+           "| LE8 (AHA) · SCORE2 · SELECT RCT (Lincoff 2023) · ABI/IAD "
+           "| Son güncelleme: 25 Aralık 2026 "
+           "| Geliştirici: [Hicabi Alptekin](https://github.com/HicabiAlptekin) "
+           "· [Kaynak kodu ve geri bildirim](https://github.com/HicabiAlptekin/KDS/issues)")

@@ -16,6 +16,16 @@ requirements_full.txt     ← Tüm bağımlılıklar
 pip install -r requirements.txt   # streamlit >= 1.57 (st.App / Starlette route desteği)
 ```
 
+## SEO ve yayın (özet)
+
+- **Asıl adres:** https://hicabialptekin.github.io/KDS/ — `docs/` klasöründen ücretsiz GitHub Pages ön sayfası
+  (1221 kelime, SSS, kaynaklar, JSON-LD, `robots.txt`, `sitemap.xml`).
+- **Uygulama:** https://kds-platformu.streamlit.app/~/+/ — canonical asıl adrese konsolide edilir; kök adres
+  için JS köprüsü asıl adresi gösterir. Uygulama statik HTML'i 971 kelime, 9 SSS, kaynakça, tıbbi uyarı içerir.
+- **Uyku kontrolü:** `.github/workflows/kds-uyandir.yml` her 6 saatte bir uygulamayı uyandırır/doğrular (ücretsiz).
+- **Kurulum, canlıya alma ve Google Search Console adımları:** [`docs/SEO-KURULUM.md`](docs/SEO-KURULUM.md)
+- **Testler:** `python -m unittest discover -s tests -v`
+
 ## Çalıştırma
 
 ```bash

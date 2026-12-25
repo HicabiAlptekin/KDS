@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDS Platformu | Kalp-Damar Risk, SCORE2 ve ABI Hesaplama</title>
+<meta name="description" content="KDS Platformu ile kalp-damar riskinizi SCORE2, ABI/IAD, Life&#x27;s Essential 8 ve VKİ hesaplamalarıyla tek panelde ücretsiz değerlendirin. Türkçe ve ücretsiz.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Hicabi Alptekin">
+<link rel="canonical" href="https://hicabialptekin.github.io/KDS/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KDS Platformu">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://hicabialptekin.github.io/KDS/">
+<meta property="og:title" content="KDS Platformu | Kalp-Damar Risk, SCORE2 ve ABI Hesaplama">
+<meta property="og:description" content="KDS Platformu ile kalp-damar riskinizi SCORE2, ABI/IAD, Life&#x27;s Essential 8 ve VKİ hesaplamalarıyla tek panelde ücretsiz değerlendirin. Türkçe ve ücretsiz.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KDS Platformu | Kalp-Damar Risk, SCORE2 ve ABI Hesaplama">
+<meta name="twitter:description" content="KDS Platformu ile kalp-damar riskinizi SCORE2, ABI/IAD, Life&#x27;s Essential 8 ve VKİ hesaplamalarıyla tek panelde ücretsiz değerlendirin. Türkçe ve ücretsiz.">
+<meta name="theme-color" content="#0f5c63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f5c63'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial'%3EK%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://hicabialptekin.github.io/KDS/#uygulama",
+   "name": "KDS Platformu",
+   "url": "https://kds-platformu.streamlit.app/",
+   "mainEntityOfPage": "https://hicabialptekin.github.io/KDS/",
+   "description": "KDS Platformu ile kalp-damar riskinizi SCORE2, ABI/IAD, Life's Essential 8 ve VKİ hesaplamalarıyla tek panelde ücretsiz değerlendirin. Türkçe ve ücretsiz.",
+   "inLanguage": "tr",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Web",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TRY"
+   },
+   "featureList": [
+    "SCORE2 ile 10 yıllık kalp-damar risk hesabı",
+    "ABI/IAD (ayak bileği-kol indeksi) analizi",
+    "Life's Essential 8 (LE8) puanı",
+    "VKİ ve bel-kalça oranı",
+    "HOMA-IR, hs-CRP, Lp(a), HbA1c ve aile öyküsü değerlendirmesi"
+   ],
+   "dateModified": "2026-12-25",
+   "author": {
+    "@type": "Person",
+    "name": "Hicabi Alptekin",
+    "url": "https://github.com/HicabiAlptekin"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "KDS Platformu",
+    "url": "https://github.com/HicabiAlptekin/KDS"
+   },
+   "sameAs": [
+    "https://github.com/HicabiAlptekin/KDS",
+    "https://kds-platformu.streamlit.app/~/+/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://hicabialptekin.github.io/KDS/#site",
+   "name": "KDS Platformu",
+   "url": "https://hicabialptekin.github.io/KDS/",
+   "inLanguage": "tr"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://hicabialptekin.github.io/KDS/#sss",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "KDS Platformu nedir?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "KDS Platformu; VKİ, Life's Essential 8, SCORE2, ABI/IAD, genetik risk ve erken teşhis biyobelirteçlerini tek panelde değerlendiren ücretsiz bir kalp-damar risk analiz aracıdır. Hasta verileriyle KDS ve ABI sonuçlarını karşılaştırır, sağlık eğrisi ve takip raporu üretir."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "SCORE2 nedir ve neyi hesaplar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SCORE2; yaş, cinsiyet, sigara kullanımı, sistolik kan basıncı, total kolesterol ve HDL kolesterol bilgilerini kullanarak önümüzdeki 10 yılda kalp krizi, inme veya kalp-damar kaynaklı ölüm riskini tahmin eden bir modeldir. Sonuç bir olasılıktır; tanı koymaz."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ABI/IAD nedir, nasıl hesaplanır?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ABI (ayak bileği-kol indeksi), ayak bileğindeki sistolik tansiyonun koldaki en yüksek sistolik tansiyona bölünmesiyle hesaplanır: ABI = ayak bileği sistolik / en yüksek kol sistolik. 1,0-1,3 arası genellikle normal kabul edilir; 0,9'un altı periferik arter hastalığı açısından değerlendirilmelidir. IAD ise iki kol arasındaki sistolik tansiyon farkıdır."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Life's Essential 8 nedir?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Life's Essential 8, Amerikan Kalp Derneği'nin (AHA) diyet, fiziksel aktivite, uyku, sigara, kilo, kolesterol, kan şekeri ve kan basıncı olmak üzere sekiz bileşenden oluşan kalp sağlığı skorudur. Her bileşen 0-100 arasında puanlanır ve yüksek puan daha iyi kalp sağlığını gösterir."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "VKİ (vücut kitle indeksi) nasıl hesaplanır?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "VKİ, kilo (kg) değerinin boyun karesine (m²) bölünmesiyle hesaplanır. Yetişkinlerde 18,5-24,9 normal, 25-29,9 fazla kilolu, 30 ve üzeri obez olarak sınıflanır. VKİ kas ile yağı ayırt etmez; bel-kalça oranı gibi ek ölçülerle birlikte yorumlanmalıdır."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kardiyometabolik risk nedir?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kardiyometabolik risk; kalp-damar hastalıkları, böbrek hastalığı ve metabolik bozuklukların (obezite, insülin direnci, diyabet, hipertansiyon) birlikte ilerleme eğilimini ifade eder. Platform bu riski VKİ, bel çevresi, tansiyon, kolesterol, kan şekeri, HOMA-IR ve hs-CRP gibi göstergelerle birlikte değerlendirir."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "KDS Platformu ücretsiz mi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Evet. KDS Platformu ücretsizdir; kredi kartı veya abonelik gerektirmez. Kötüye kullanımı önlemek için günlük kullanım hakkı sınırlıdır."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sonuçlar tıbbi tanı mıdır?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hayır. KDS Platformu bilgilendirme ve karar desteği amacıyla hazırlanmıştır; tıbbi tanı koymaz, tedavi önermez ve hekim muayenesinin yerini almaz. Sonuçlarınızı mutlaka hekiminizle değerlendirin; acil şikâyetlerinizde sağlık kuruluşuna başvurun."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Verilerim nerede saklanır?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Arayüzde girdiğiniz hasta bilgileri tarayıcı oturumunuzda işlenir; sunucuda kalıcı hasta kaydı tutulmaz. Günlük kullanım hakkını izlemek için yalnızca oturum kimliği, tarih ve kalan hak sayısı Firestore veritabanına yazılır."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+:root{--teal:#0f5c63;--teal-koyu:#0b3f45;--acik:#f3f8f8;--cizgi:#d6e3e5;--metin:#1c2b2e;--soluk:#4a5d61;--vurgu:#c2410c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--metin);line-height:1.65;background:#fff}
+a{color:var(--teal);text-underline-offset:2px}
+a:hover{color:var(--teal-koyu)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:12px;top:12px}
+.site-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--cizgi)}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.12rem;color:var(--teal-koyu);text-decoration:none}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:.95rem}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--teal-koyu);color:#fff}
+.btn-ikincil{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn-ikincil:hover{background:var(--acik);color:var(--teal-koyu)}
+.btn-kucuk{padding:8px 14px;font-size:.92rem}
+.hero{background:linear-gradient(180deg,var(--acik),#fff);padding:56px 0 40px;border-bottom:1px solid var(--cizgi)}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.45rem);line-height:1.22;margin:0 0 16px;color:var(--teal-koyu)}
+.hero p.lead{font-size:1.12rem;max-width:780px}
+.hero .btnler{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 20px}
+.hero ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:0;color:var(--soluk);font-size:.95rem}
+.hero li::before{content:"✓ ";color:var(--teal);font-weight:700}
+main section{padding:38px 0;border-bottom:1px solid var(--cizgi)}
+main section:last-child{border-bottom:0}
+h2{font-size:1.6rem;line-height:1.3;color:var(--teal-koyu);margin:0 0 14px}
+h3{font-size:1.12rem;margin:22px 0 6px;color:var(--teal)}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.kart{border:1px solid var(--cizgi);border-radius:10px;padding:14px 16px;background:#fff}
+.kart h3{margin:0 0 4px;font-size:1.02rem}
+.kart p{margin:0;font-size:.95rem}
+ol.adimlar{padding-left:22px}
+ol.adimlar li{margin-bottom:8px}
+.not{background:var(--acik);border-left:4px solid var(--teal);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.uyari{border:1px solid #f1c7b3;border-left:5px solid var(--vurgu);background:#fff7f2;padding:16px 18px;border-radius:0 8px 8px 0}
+.uyari strong{color:var(--vurgu)}
+.sss article{padding:14px 0;border-bottom:1px dashed var(--cizgi)}
+.sss article:last-child{border-bottom:0}
+.sss h3{margin:0 0 4px;color:var(--teal-koyu)}
+.sss p{margin:0}
+.kaynaklar li{margin-bottom:8px;font-size:.95rem;overflow-wrap:anywhere}
+footer{background:var(--teal-koyu);color:#e3eeee;padding:26px 0;font-size:.92rem}
+footer a{color:#fff}
+footer .alt{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
+.guncelleme{color:var(--soluk);font-size:.92rem}
+.kucuk{font-size:.92rem;color:var(--soluk)}
+@media (max-width:640px){nav{gap:12px}.hero{padding:36px 0 28px}main section{padding:28px 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="site-header"><div class="wrap header-row">
+<a class="brand" href="./">KDS Platformu</a>
+<nav aria-label="Sayfa bölümleri">
+<a href="#nedir">Nedir?</a>
+<a href="#hesaplamalar">Hesaplamalar</a>
+<a href="#nasil">Nasıl çalışır?</a>
+<a href="#sss">Sık sorulanlar</a>
+<a href="#kaynaklar">Kaynaklar</a>
+<a href="#hakkimizda">İletişim</a>
+<a class="btn btn-kucuk" href="https://kds-platformu.streamlit.app/" rel="noopener">Uygulamayı Aç</a>
+</nav></div></header>
+<main id="icerik">
+<section class="hero"><div class="wrap">
+<h1>KDS Platformu: Kalp-Damar Risk, ABI/IAD ve SCORE2 Hesaplama Aracı</h1>
+<p class="lead">Kalp-damar riskinizi VKİ, Life's Essential 8, SCORE2 ve ABI/IAD ölçümleriyle tek panelde değerlendiren ücretsiz, Türkçe bir analiz aracı. Kurulum gerektirmez; tarayıcınızdan çalışır.</p>
+<div class="btnler"><a class="btn" href="https://kds-platformu.streamlit.app/" rel="noopener">Hesaplamaya Başla</a><a class="btn btn-ikincil" href="#nasil">Nasıl çalışır?</a></div>
+<ul><li>Ücretsiz ve Türkçe</li><li>Tek panelde çoklu hesaplama araçları</li><li>Sağlık eğrisi ve takip raporu</li><li>Bilgilendirme amaçlı; tanı koymaz</li></ul>
+</div></section>
+<section id="nedir"><div class="wrap">
+<h2>KDS Platformu Nedir?</h2>
+<p>KDS Platformu; VKİ, Life's Essential 8, SCORE2, ABI/IAD, genetik risk ve erken teşhis biyobelirteçlerini tek panelde değerlendiren ücretsiz bir kalp-damar risk analiz aracıdır. Hasta verileriyle KDS ve ABI sonuçlarını karşılaştırır, sağlık eğrisi ve takip raporu üretir.</p>
+<p>Kardiyometabolik risk; kilo, bel çevresi, tansiyon, kolesterol, kan şekeri, sigara, uyku ve fiziksel aktivite gibi ölçülebilir göstergelerden hesaplanır. Platform her hastayı kendi verileriyle değerlendirir; iki test aynı yönü gösterdiğinde öncelikli tavsiyeler, farklı yön gösterdiğinde ise gerekçeli takip kararları sunar.</p>
+<p>Amaç, kalp-damar hastalığı riskini erken ve anlaşılır biçimde görünür kılmak; sağlık çalışanlarına ve ilgilenen yetişkinlere tek ekranda bütüncül bir değerlendirme sunmaktır. Platform bir tanı cihazı değil, bilgilendirme ve karar desteği aracıdır.</p>
+</div></section>
+<section id="hesaplamalar"><div class="wrap">
+<h2>Tek Panelde Hangi Hesaplamalar Var?</h2>
+<h3>SCORE2 ile 10 yıllık risk</h3><p>SCORE2; yaş, cinsiyet, sigara kullanımı, sistolik kan basıncı, total kolesterol ve HDL kolesterol bilgilerini kullanarak önümüzdeki 10 yılda kalp krizi veya inme geçirme olasılığını tahmin eden risk hesabıdır. Platform bu sonucu diğer göstergelerle birlikte yorumlar.</p>
+<h3>ABI ve IAD (ayak bileği-kol indeksi, kollar arası fark)</h3><p>ABI, ayak bileğindeki sistolik tansiyonun koldaki en yüksek sistolik tansiyona bölünmesiyle hesaplanır ve bacaklardaki kan akışını değerlendirir. Düşük değer periferik arter hastalığı (PAH) riskine işaret eder. IAD ise iki kol arasındaki sistolik farktır; belirgin fark damar darlığı açısından uyarıcı olabilir.</p>
+<h3>Life&#x27;s Essential 8 (LE8)</h3><p>Amerikan Kalp Derneği (AHA) tarafından geliştirilen sekiz temel yaşam alışkanlığını puanlayan kalp sağlığı skorudur: diyet, fiziksel aktivite, uyku, sigara, kilo, kolesterol, kan şekeri ve kan basıncı. 0-100 arasında puanlanır; yüksek puan daha iyi kalp sağlığını gösterir.</p>
+<h3>VKİ ve bel-kalça oranı (BKO)</h3><p>VKİ; kilo (kg) bölü boyun karesi (m²) formülüyle hesaplanır ve zayıf, normal, fazla kilolu, obez sınıflarını gösterir. Bel-kalça oranı ise karın bölgesindeki yağlanmayı değerlendirir; kalp hastalığı ve diyabet riskiyle ilişkilidir.</p>
+<h3>Kardiyometabolik risk ve erken teşhis</h3><p>HOMA-IR, hs-CRP, Lp(a), HbA1c, aile öyküsü ve OGTT gibi göstergeler; klasik risk hesabının ötesinde gizli insülin direncini, damar iltihabını ve kalıtsal riski görünür kılar.</p>
+<h3>Platform bölümleri</h3>
+<div class="kartlar">
+<div class="kart"><h3>Genel Bakış</h3><p>VKİ, Life&#x27;s Essential 8, SCORE2 ve ABI özet metrikleri tek ekranda.</p></div>
+<div class="kart"><h3>ABI/IAD Analizi</h3><p>Ayak bileği-kol indeksi ve kollar arası sistolik fark hesabı.</p></div>
+<div class="kart"><h3>Çapraz Karşılaştırma</h3><p>KDS ve ABI sonuçlarının uyumu ve öncelikli tavsiyeler.</p></div>
+<div class="kart"><h3>Erken Teşhis Paneli</h3><p>HOMA-IR, hs-CRP, Lp(a), HbA1c ve aile öyküsü değerlendirmesi.</p></div>
+<div class="kart"><h3>Sağlık Eğrisi ve Takip</h3><p>Zaman içinde metrik değişimi ve geçmiş test kayıtları.</p></div>
+<div class="kart"><h3>Cinsiyet Riski</h3><p>Erkek ve kadınlara özel risk profilleri.</p></div>
+<div class="kart"><h3>Tüm Hastalar</h3><p>Hasta tablosu, karşılaştırma grafikleri ve terim sözlüğü.</p></div>
+<div class="kart"><h3>Yeni Hasta</h3><p>Kayıt formu ile anlık KDS-ABI değerlendirmesi ve öneriler.</p></div>
+</div>
+</div></section>
+<section id="nasil"><div class="wrap">
+<h2>Nasıl Kullanılır?</h2>
+<ol class="adimlar">
+<li><strong>Yeni Hasta sayfasından</strong> yaş, cinsiyet, boy, kilo, tansiyon, tahlil ve yaşam tarzı bilgilerini girin.</li>
+<li><strong>Genel Bakış</strong> sayfasında VKİ, SCORE2, KDS özetini ve önerileri görün.</li>
+<li><strong>ABI/IAD Analizi</strong> ve <strong>ABI Karşılaştırma</strong> sayfalarıyla ayak bileği ve kol ölçümlerini değerlendirin.</li>
+<li><strong>Sağlık Eğrisi ve takip raporlarıyla</strong> değişimi izleyin; sonuçları hekiminizle paylaşın.</li>
+</ol>
+<h3>Kimler için?</h3>
+<p>Kalp-damar riskini öğrenmek isteyen yetişkinler, birinci basamakta çalışan sağlık profesyonelleri ve tıp öğrencileri için hazırlanmıştır. Hasta verilerini kullanırken kurumunuzun gizlilik kurallarına ve kişisel verilerin korunmasına ilişkin yürürlükteki mevzuata uyunuz.</p>
+</div></section>
+<section id="ornek"><div class="wrap">
+<h2>Örnek Hesaplama: VKİ ve ABI</h2>
+<p><strong>Örnek 1 - VKİ:</strong> 78 kg ağırlığında ve 1,75 m boyunda bir kişide VKİ = 78 / (1,75 × 1,75) ≈ 25,5 olur. Bu değer fazla kilolu aralığın başlangıcıdır (25-29,9).</p>
+<p><strong>Örnek 2 - ABI:</strong> Ayak bileğinden 100 mmHg, koldan en yüksek 125 mmHg ölçüldüyse ABI = 100 / 125 = 0,80 olur. 0,90'ın altındaki değer periferik arter hastalığı açısından ileri değerlendirme gerektirebilir.</p>
+<p>Bu örnekler yalnızca hesabın nasıl yapıldığını gösterir; kişisel tanı veya tedavi önerisi değildir. Platform, girdiğiniz tüm verileri birlikte değerlendirerek KDS ve ABI sonuçlarını karşılaştırır.</p>
+</div></section>
+<section id="sss"><div class="wrap">
+<h2>Sık Sorulan Sorular</h2><div class="sss">
+<article><h3>KDS Platformu nedir?</h3><p>KDS Platformu; VKİ, Life&#x27;s Essential 8, SCORE2, ABI/IAD, genetik risk ve erken teşhis biyobelirteçlerini tek panelde değerlendiren ücretsiz bir kalp-damar risk analiz aracıdır. Hasta verileriyle KDS ve ABI sonuçlarını karşılaştırır, sağlık eğrisi ve takip raporu üretir.</p></article>
+<article><h3>SCORE2 nedir ve neyi hesaplar?</h3><p>SCORE2; yaş, cinsiyet, sigara kullanımı, sistolik kan basıncı, total kolesterol ve HDL kolesterol bilgilerini kullanarak önümüzdeki 10 yılda kalp krizi, inme veya kalp-damar kaynaklı ölüm riskini tahmin eden bir modeldir. Sonuç bir olasılıktır; tanı koymaz.</p></article>
+<article><h3>ABI/IAD nedir, nasıl hesaplanır?</h3><p>ABI (ayak bileği-kol indeksi), ayak bileğindeki sistolik tansiyonun koldaki en yüksek sistolik tansiyona bölünmesiyle hesaplanır: ABI = ayak bileği sistolik / en yüksek kol sistolik. 1,0-1,3 arası genellikle normal kabul edilir; 0,9&#x27;un altı periferik arter hastalığı açısından değerlendirilmelidir. IAD ise iki kol arasındaki sistolik tansiyon farkıdır.</p></article>
+<article><h3>Life&#x27;s Essential 8 nedir?</h3><p>Life&#x27;s Essential 8, Amerikan Kalp Derneği&#x27;nin (AHA) diyet, fiziksel aktivite, uyku, sigara, kilo, kolesterol, kan şekeri ve kan basıncı olmak üzere sekiz bileşenden oluşan kalp sağlığı skorudur. Her bileşen 0-100 arasında puanlanır ve yüksek puan daha iyi kalp sağlığını gösterir.</p></article>
+<article><h3>VKİ (vücut kitle indeksi) nasıl hesaplanır?</h3><p>VKİ, kilo (kg) değerinin boyun karesine (m²) bölünmesiyle hesaplanır. Yetişkinlerde 18,5-24,9 normal, 25-29,9 fazla kilolu, 30 ve üzeri obez olarak sınıflanır. VKİ kas ile yağı ayırt etmez; bel-kalça oranı gibi ek ölçülerle birlikte yorumlanmalıdır.</p></article>
+<article><h3>Kardiyometabolik risk nedir?</h3><p>Kardiyometabolik risk; kalp-damar hastalıkları, böbrek hastalığı ve metabolik bozuklukların (obezite, insülin direnci, diyabet, hipertansiyon) birlikte ilerleme eğilimini ifade eder. Platform bu riski VKİ, bel çevresi, tansiyon, kolesterol, kan şekeri, HOMA-IR ve hs-CRP gibi göstergelerle birlikte değerlendirir.</p></article>
+<article><h3>KDS Platformu ücretsiz mi?</h3><p>Evet. KDS Platformu ücretsizdir; kredi kartı veya abonelik gerektirmez. Kötüye kullanımı önlemek için günlük kullanım hakkı sınırlıdır.</p></article>
+<article><h3>Sonuçlar tıbbi tanı mıdır?</h3><p>Hayır. KDS Platformu bilgilendirme ve karar desteği amacıyla hazırlanmıştır; tıbbi tanı koymaz, tedavi önermez ve hekim muayenesinin yerini almaz. Sonuçlarınızı mutlaka hekiminizle değerlendirin; acil şikâyetlerinizde sağlık kuruluşuna başvurun.</p></article>
+<article><h3>Verilerim nerede saklanır?</h3><p>Arayüzde girdiğiniz hasta bilgileri tarayıcı oturumunuzda işlenir; sunucuda kalıcı hasta kaydı tutulmaz. Günlük kullanım hakkını izlemek için yalnızca oturum kimliği, tarih ve kalan hak sayısı Firestore veritabanına yazılır.</p></article>
+</div></div></section>
+<section id="uyari"><div class="wrap">
+<h2>Tıbbi Uyarı ve Sorumluluk Reddi</h2>
+<div class="uyari"><p><strong>Bu sayfa ve KDS Platformu yalnızca bilgilendirme ve eğitim amaçlıdır.</strong> Sunulan hesaplamalar ve yorumlar tıbbi tavsiye değildir; tanı koymaz ve tedavi önermez. Klinik kararlar için hekim değerlendirmesi zorunludur. Göğüs ağrısı, nefes darlığı veya ani güç kaybı gibi acil belirtilerde vakit kaybetmeden 112'yi arayın ya da en yakın acil servise başvurun.</p><p>Bu araç bir sağlık kuruluşu tarafından değil, bağımsız bir geliştirici tarafından sunulmaktadır.</p></div>
+</div></section>
+<section id="kaynaklar"><div class="wrap">
+<h2>Kaynaklar</h2>
+<p class="kucuk">Sayfadaki tanım ve eşik değerleri aşağıdaki yayımlanmış kılavuz ve literatüre dayanır. Her hasta kendi klinik bağlamında değerlendirilmelidir.</p>
+<ol class="kaynaklar">
+<li>American Heart Association - Life&#x27;s Essential 8 <a href="https://www.heart.org/en/healthy-living/healthy-lifestyle/lifes-essential-8" rel="noopener nofollow" target="_blank">Bağlantı</a></li>
+<li>European Society of Cardiology - SCORE2 and SCORE2-OP calculators <a href="https://www.escardio.org/guidelines/practice-tools/cvd-prevention-toolbox/score2-and-score2-op-calculators/" rel="noopener nofollow" target="_blank">Bağlantı</a></li>
+<li>T.C. Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğü - Kardiyovasküler Risk Değerlendirmesi Kılavuzu (2025) <a href="https://hsgm.saglik.gov.tr/media/attachments/2025/06/13/kardiyovaskuler-risk-degerlendirmesi-kilavuzu.pdf" rel="noopener nofollow" target="_blank">Bağlantı</a></li>
+<li>Aboyans V ve ark. Measurement and interpretation of the ankle-brachial index: a scientific statement from the American Heart Association. Circulation. 2012;126(24):2890-2909. <a href="https://doi.org/10.1161/CIR.0b013e318276fbcb" rel="noopener nofollow" target="_blank">Bağlantı</a></li>
+<li>Lincoff AM ve ark. Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes (SELECT). N Engl J Med. 2023;389(24):2221-2232. <a href="https://doi.org/10.1056/NEJMoa2307563" rel="noopener nofollow" target="_blank">Bağlantı</a></li>
+<li>KDS Platformu kaynak kodu (GitHub) <a href="https://github.com/HicabiAlptekin/KDS" rel="noopener nofollow" target="_blank">Bağlantı</a></li>
+</ol></div></section>
+<section id="hakkimizda"><div class="wrap">
+<h2>Hakkımızda ve İletişim</h2>
+<p>KDS Platformu, Hicabi Alptekin tarafından geliştirilen açık kaynaklı bir projedir. Kaynak kodu <a href="https://github.com/HicabiAlptekin/KDS" rel="noopener">GitHub deposunda</a> yayımlanır; hata bildirimi, öneri ve içerik düzeltmeleri için <a href="https://github.com/HicabiAlptekin/KDS/issues" rel="noopener">GitHub Issues</a> sayfasını kullanabilirsiniz.</p>
+<p class="kucuk">Tıbbi içerik danışmanı: bu sürüm için henüz atanmamıştır. İçerikler yukarıdaki yayımlanmış kılavuzlara ve uygulamanın kaynak kodundaki tanımlara dayanır. Şeffaflık gereği bu eksik açıkça belirtilmiştir.</p>
+<p class="guncelleme">Son güncelleme: 25 Aralık 2026</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><strong>KDS Platformu</strong> - Bilgilendirme amaçlıdır; klinik kararlar için hekim değerlendirmesi zorunludur.</div>
+<div class="alt"><a href="https://kds-platformu.streamlit.app/" rel="noopener">Uygulamayı Aç</a><a href="https://github.com/HicabiAlptekin/KDS" rel="noopener">GitHub</a><a href="#kaynaklar">Kaynaklar</a><a href="#uyari">Tıbbi Uyarı</a></div>
+<div class="kucuk" style="margin-top:8px;color:#b9d0d0">Son güncelleme: 25 Aralık 2026</div>
+</div></footer>
+</body></html>
